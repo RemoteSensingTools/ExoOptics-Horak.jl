@@ -11,7 +11,7 @@ private_development_history_included = false
 
 [files]
 ".github/CODEOWNERS" = "7071c167b4ce513d13a0216956f3fa6bb76948f5ec13390993c080ed795311e5"
-".github/workflows/cpu-tests.yml" = "1907308ebf0d4c4320e1460d13a6ee40a875e9ce2515c7ff916bcfbbeebcf36e"
+".github/workflows/cpu-tests.yml" = "2ce080f4cdd392e3a627561162e2423567d341302a15ef98ec4d4afd47baf882"
 ".gitignore" = "93026775d04d2c2f576c624b51a32a9b7f650fcc7825456419600c377e6aeae3"
 "CITING.md" = "fd56d61eb774fcbda20f35f6a2c40b39b941873f26bc0824e5b9d1a75b12de46"
 LICENSE = "dcc6b561c1886d6ace2f339582fd53c9a9cbe6d4daaeb0182d23b86d40b82a60"
