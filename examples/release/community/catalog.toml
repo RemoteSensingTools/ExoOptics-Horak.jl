@@ -1,0 +1,32 @@
+status = "pre_release_review_not_publication_authorization"
+scope = "Reflected light from homogeneous spherical planets with Lambertian surfaces"
+
+[[example]]
+id = "lambert_normalization"
+status = "runnable_numerical_control"
+command = "run_controls.jl"
+output = "lambert.toml"
+purpose = "Check Horak quadrature against the analytic Lambert phase law"
+
+[[example]]
+id = "rayleigh_jhk_phase_curves"
+status = "runnable_numerical_control"
+command = "run_controls.jl"
+output = "rayleigh.toml"
+purpose = "Compute signed I/Q/U at three band centers with the prescribed ideal Rayleigh column"
+
+[[example]]
+id = "planet_star_contrast"
+status = "runnable_conversion_with_explicit_Rp_over_a"
+command = "convert_contrast.jl"
+purpose = "Connect reflectance to measured planet/star contrast without an implicit planet radius or orbit"
+
+[[example]]
+id = "molecular_atmosphere"
+status = "data_and_scientific_approval_required"
+requirements = ["Validated complete T/p/abundance profile and layer mapping", "Valid molecular absorption and scattering data with provenance", "Approved temperature/composition broadening treatment", "Adequate spectral and numerical resolution"]
+
+[[example]]
+id = "prescribed_aerosol_cloud"
+status = "data_and_scientific_approval_required"
+requirements = ["Validated molecular case", "Approved particle optical data and sizes", "Explicit layer optical depths and vertical placement", "Particle expansion and disk/stream convergence checks"]

@@ -1,0 +1,11 @@
+Manifest.toml
+Manifest-v*.toml
+.julia/
+compiled/
+outputs/
+results/
+__pycache__/
+*.pyc
+*.ji
+*.log
+.DS_Store

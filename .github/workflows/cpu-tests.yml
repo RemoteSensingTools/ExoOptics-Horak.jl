@@ -1,0 +1,52 @@
+name: CPU Tests
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        julia-version: ['1.10.10', '1.11.1', '1.12.5']
+    env:
+      JULIA_DEPOT_PATH: ${{ runner.temp }}/exo-alpha-depot
+      JULIA_LOAD_PATH: '@:@stdlib'
+      JULIA_PKG_PRECOMPILE_AUTO: '0'
+      JULIA_NUM_PRECOMPILE_TASKS: '2'
+      JULIA_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      LD_LIBRARY_PATH: ''
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install Julia
+        uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687
+        with:
+          version: ${{ matrix.julia-version }}
+          arch: x64
+      - name: Install and verify the public RT source
+        run: julia --startup-file=no --project=. ci/pinned_environment.jl "${{ runner.temp }}/exo-alpha-environment"
+      - name: Run core and community tests
+        working-directory: test
+        run: julia --startup-file=no --project="${{ runner.temp }}/exo-alpha-environment" runtests.jl
+      - name: Run the actual community commands
+        run: |
+          julia --startup-file=no --project="${{ runner.temp }}/exo-alpha-environment" examples/release/community/run_controls.jl --output-dir "${{ runner.temp }}/exo-alpha-controls"
+          julia --startup-file=no --project="${{ runner.temp }}/exo-alpha-environment" examples/release/community/convert_contrast.jl --input "${{ runner.temp }}/exo-alpha-controls/rayleigh.toml" --rp-over-a 0.001 --output "${{ runner.temp }}/exo-alpha-controls/contrast.toml"
