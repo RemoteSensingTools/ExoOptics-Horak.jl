@@ -1,22 +1,20 @@
-# ExoOptics Horak Alpha
+# ExoOptics Horak CPU Candidate
 
 An early, restricted ExoOptics alpha for reflected-light calculations on
 homogeneous spherical planets with Lambertian surfaces. The Julia package
 name remains `ExoOptics`. Local polarized RT is provided by
 [vSmartMOM.jl](https://github.com/RemoteSensingTools/vSmartMOM.jl).
 
-The runnable examples are numerical controls, not validated molecular/cloud
-atmosphere models or an instrument simulator. Physical input validation and
-supplied layer-optics primitives are included. Their availability does not
-establish spectroscopy coverage for an arbitrary planet. The owning disk
-driver is still an experimental internal interface, not a stable public API.
+The candidate includes numerical controls, a restricted CPU reflected-light
+interface, and a monochromatic physical clear/cloudy Jupiter tutorial.
+It is not an instrument simulator or a general opacity-data provider.
 
 ## Scope
 
 - Spherical Horak integration, default order 6 with 36 nodes and explicit overrides.
 - One vertically varying atmospheric column shared by the whole disk.
 - A uniform Lambertian surface and reflected stellar light only.
-- Explicit Stokes normalization, reference frames and incident-source inputs.
+- Unpolarized incident light and polarized reflected I, Q, U, V.
 - CPU numerical controls at three J/H/K diagnostic wavelengths.
 
 This alpha has no planetary thermal-emission or transit calculation, oblate
@@ -26,14 +24,13 @@ no physical opacity library or recovered atmospheric dataset.
 
 ## Install In An Isolated Environment
 
-Clone this repository and use Julia 1.10.10, 1.11.1 or 1.12.5. The setup
-command intentionally requires one explicit, initially empty depot and a new
-external environment. Choose storage paths with existing parent directories
-outside the checkout. It will not overwrite an existing environment.
+Start in the root of the exact candidate source bundle, next to its
+`SOURCE_MANIFEST.toml`, and use Julia 1.10.10, 1.11.1 or 1.12.5.
+The numerical-controls alpha on GitHub is a different source snapshot.
+The setup requires an initially empty depot and a new external environment.
+Choose storage paths with existing parents outside the package tree.
 
 ```sh
-git clone https://github.com/RemoteSensingTools/ExoOptics-Horak.jl.git
-cd ExoOptics-Horak.jl
 export JULIA_DEPOT_PATH=/absolute/path/to/new-depot
 export JULIA_LOAD_PATH='@:@stdlib'
 export JULIA_NUM_THREADS=1
@@ -72,6 +69,32 @@ the repository's Actions results for actual hosted test status. Compatibility
 bounds alone do not prove that every permitted runtime has passed.
 
 ## Run The Examples
+
+The [cool Jupiter tutorial](examples/release/jupiter/README.md) uses real
+pretabulated gas opacity and laboratory ammonia ice optical constants.
+The data are external and checksummed, not bundled with this code.
+
+## Reflected-Light API
+
+Call `reflected_stokes(column, absorption, rayleigh; phase_deg, gravity_ms2,
+surface_albedo, particles=(), horak_order=6, nstreams=nothing)`. The pressure
+interfaces are in hPa, T in K, wavenumbers in cm^-1, molecular cross sections
+in cm^2 per molecule, and gravity in m/s^2. All inputs must share the same
+Float64 atmosphere and spectral grid. The phase-only interface uses the
+edge-on convention, with full phase at 0 degrees, quadrature at 90, and
+exact new phase excluded. There is no thermal, geometric-shape or polarized
+incident-beam setting. The outputs are I, Q, U, V in rows, on the supplied
+wavenumber grid. I is dimensionless geometric reflectance `A_g * Phi`.
+Q and U are in the SWJ21 rotation-axis meridian frame. See
+[conventions](docs/rt_conventions.md) and the
+[input contracts](docs/prescribed_atmosphere.md).
+
+RT streams are weighted directions per hemisphere. The driver never
+truncates supplied cloud coefficients. Horak order 6 sets 36 disk points,
+not a universally converged order. Use documented changes to numerical
+settings to check a new case. GPU support is not part of this candidate.
+
+## Numerical Controls
 
 ```sh
 julia --startup-file=no --project=/absolute/path/to/new-environment examples/release/community/run_controls.jl --output-dir /external/new-controls

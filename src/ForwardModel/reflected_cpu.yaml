@@ -1,0 +1,21 @@
+radiative_transfer:
+  spec_bands:
+    - "[8000.0]"
+  surface:
+    - LambertianSurfaceScalar(0.2)
+  polarization_type: Stokes_IQUV()
+  nstreams: 8
+  max_m: 3
+  truncation: NoTruncation()
+  depol: 0.0
+  float_type: Float64
+  architecture: Architectures.CPU()
+geometry:
+  sza: 45.0
+  vza: [45.0]
+  vaz: [180.0]
+  obs_alt: [0.0]
+atmospheric_profile:
+  T: [250.0]
+  p: [0.01, 1000.0]
+  profile_reduction: -1

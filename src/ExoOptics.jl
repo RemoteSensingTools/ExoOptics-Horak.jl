@@ -1,9 +1,4 @@
-"""
-Release-assembly entry point in preparation. This currently exposes tested
-Horak, supplied-column and internal column/disk-RT primitives, not a qualified
-public physical reflected-light driver. Implementation files are selected from the canonical
-source tree by the explicit source allowlist.
-"""
+"""Restricted CPU reflected-light interface for homogeneous spherical exoplanets."""
 module ExoOptics
 
 import vSmartMOM
@@ -39,6 +34,7 @@ include("ForwardModel/ColumnRayleigh.jl")
 include("ForwardModel/ColumnParticleOptics.jl")
 include("ForwardModel/ResolvedColumnRT.jl")
 include("ForwardModel/HomogeneousHorakRT.jl")
+include("ForwardModel/ReflectedLight.jl")
 end
 
 using .Geometry: HorakCrescentQuadrature, HorakCrescentNode, horak_nodes,
@@ -52,6 +48,7 @@ using .Opacity: CrossSectionGrid, validate_opacity_grid, validate_opacity_covera
                 validate_opacity_request
 using .ForwardModel: ColumnAbsorption, absorption_optical_depth
 using .ForwardModel: ColumnRayleigh, rayleigh_layer_properties, ColumnParticleOptics
+using .ForwardModel: reflected_stokes
 
 export EXOOPTICS_VERSION
 export HorakCrescentQuadrature, HorakCrescentNode, horak_nodes,
@@ -63,5 +60,6 @@ export CrossSectionGrid, validate_opacity_grid, validate_opacity_coverage,
        validate_opacity_request
 export ColumnAbsorption, absorption_optical_depth
 export ColumnRayleigh, rayleigh_layer_properties, ColumnParticleOptics
+export reflected_stokes
 
 end
