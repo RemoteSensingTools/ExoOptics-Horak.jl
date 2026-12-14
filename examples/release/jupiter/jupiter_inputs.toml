@@ -1,0 +1,32 @@
+wavenumber_cm1 = 6258.540329559933
+phase_deg = 90.0
+horak_order = 6
+gravity_ms2 = 25.0
+surface_albedo = 0.20
+pressure_bar = [0.001, 0.01, 0.1, 0.7, 1.0, 3.0, 5.0, 10.0]
+temperature_K = [150.0, 125.0, 110.0, 148.0, 166.0, 223.0, 250.0, 295.0]
+
+[data.ch4]
+file = "12C-1H4__MM.h5"
+sha256 = "bd4971f821c92efd8621a041491465b097cdd2d82372d9ac4dd03ac4e578919d"
+url = "https://www.exomol.com/db/CH4/12C-1H4/MM/12C-1H4__MM.R15000_0.3-50mu.xsec.TauREx.h5"
+
+[data.nh3]
+file = "14N-1H3__CoYuTe.h5"
+sha256 = "e5069a45aabffad377e26cb8025ae051ed64c3109ab31d41cff9081461bba8e7"
+url = "https://www.exomol.com/db/NH3/14N-1H3/14N-1H3__CoYuTe.R15000_0.3-50mu.xsec.TauREx.h5"
+
+[data.h2h2]
+file = "CIA_Borysow_H2H2_0060-7000K_0.6-500um.dat"
+sha256 = "a7f342a635e8c7092bb4d5ef30aca50f9de1a54e047b706f48d6c59237010fe2"
+url = "https://raw.githubusercontent.com/pcubillos/pyratbay/ccc7ff75ba400161b0255690926abad6b2fe4484/pyratbay/data/CIA/CIA_Borysow_H2H2_0060-7000K_0.6-500um.dat"
+
+[data.h2he]
+file = "CIA_Borysow_H2He_0050-3000K_0.3-030um.dat"
+sha256 = "fbd4f668f01a53b6686c90156a4db5f70b0e73df50be9fbc73372ab4a18c865f"
+url = "https://raw.githubusercontent.com/pcubillos/pyratbay/ccc7ff75ba400161b0255690926abad6b2fe4484/pyratbay/data/CIA/CIA_Borysow_H2He_0050-3000K_0.3-030um.dat"
+
+[data.ice]
+file = "ammonia.lnk"
+sha256 = "14a5b66bb35101a89cacb07cd80585413ee4aa8986d966138d866ffd4fb9babd"
+url = "https://raw.githubusercontent.com/cdominik/optool/master/lnk_data/nh3-m-Martonchik1983.lnk"
